@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孔盈盈 — 营销策划作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --text-primary: #2C2C2C;
+      --text-secondary: #6B6B6B;
+      --text-light: #9B9B9B;
+      --accent: #C4A882;
+      --accent-light: #E8DCC8;
+      --accent-dark: #A08968;
+      --border: #E8E4DF;
+      --shadow: rgba(0,0,0,0.04);
+      --shadow-hover: rgba(0,0,0,0.08);
+      --muji-red: #BF0A30;
+      --muji-beige: #F5F0E8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.8;
+      letter-spacing: 0.02em;
+    }
+
+    /* ===== 导航 ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    nav .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    nav .logo {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      letter-spacing: 0.08em;
+    }
+
+    nav .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    nav .nav-links a:hover { color: var(--accent-dark); }
+
+    /* ===== 通用容器 ===== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* ===== 首屏 Hero ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%);
+      opacity: 0.5;
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -150px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--muji-beige) 0%, transparent 70%);
+      opacity: 0.4;
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent-dark);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      padding: 0.3rem 1rem;
+      border: 1px solid var(--accent-light);
+      border-radius: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .hero h1 span {
+      color: var(--accent-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin-bottom: 3rem;
+      line-height: 2;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.3rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== About ===== */
+    .about-section {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      color: var(--accent-dark);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+      color: var(--text-primary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .about-text p strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .highlight-item:hover {
+      box-shadow: 0 4px 20px var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .highlight-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .highlight-content h4 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .highlight-content p {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ===== 案例展示 ===== */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-card:hover {
+      box-shadow: 0 8px 30px var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .case-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .case-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .case-tag.ecommerce { background: #E8F5E9; color: #2E7D32; }
+    .case-tag.marketing { background: #E3F2FD; color: #1565C0; }
+    .case-tag.content { background: #FFF3E0; color: #E65100; }
+    .case-tag.startup { background: #F3E5F5; color: #7B1FA2; }
+    .case-tag.award { background: #FCE4EC; color: #C62828; }
+
+    .case-card h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-card .case-role {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .case-card .case-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .case-metrics {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .case-metric {
+      text-align: center;
+    }
+
+    .case-metric .metric-val {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .case-metric .metric-label {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 0.1rem;
+    }
+
+    /* Case Detail Overlay */
+    .case-detail-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .case-detail-overlay.active { display: flex; }
+
+    .case-detail-panel {
+      background: var(--bg-card);
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .case-detail-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg-primary);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .case-detail-close:hover { background: var(--accent-light); }
+
+    .case-detail-panel h3 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .case-detail-panel .detail-role {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .case-detail-panel .detail-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .case-detail-panel .detail-section h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--accent-dark);
+    }
+
+    .case-detail-panel .detail-section p,
+    .case-detail-panel .detail-section li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .case-detail-panel .detail-section ul {
+      padding-left: 1.2rem;
+    }
+
+    .case-detail-panel .detail-section li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* ===== 问答对话 ===== */
+    .qa-section {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qa-intro {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    .qa-conversation {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .qa-group {
+      margin-bottom: 1rem;
+    }
+
+    .qa-group-title {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .chat-bubble {
+      max-width: 85%;
+      padding: 1.2rem 1.5rem;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-hr {
+      background: var(--muji-beige);
+      color: var(--text-primary);
+      margin-right: auto;
+      border-bottom-left-radius: 6px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .chat-hr::before {
+      content: 'HR';
+      position: absolute;
+      top: -0.6rem;
+      left: 1.2rem;
+      font-size: 0.65rem;
+      background: var(--accent);
+      color: white;
+      padding: 0.1rem 0.5rem;
+      border-radius: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .chat-me {
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      margin-left: auto;
+      border-bottom-right-radius: 6px;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .chat-me::before {
+      content: '孔盈盈';
+      position: absolute;
+      top: -0.6rem;
+      right: 1.2rem;
+      font-size: 0.65rem;
+      background: var(--text-primary);
+      color: white;
+      padding: 0.1rem 0.5rem;
+      border-radius: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .chat-me strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .chat-me ul {
+      padding-left: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .chat-me li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* ===== 联系方式 ===== */
+    .contact-section {
+      text-align: center;
+      padding: 5rem 0 6rem;
+    }
+
+    .contact-section .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .contact-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      box-shadow: 0 4px 15px var(--shadow);
+    }
+
+    .contact-link .link-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ===== 页脚 ===== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== 滚动动画 ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== 数字计数动画 ===== */
+    .count-up {
+      display: inline-block;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 768px) {
+      nav .nav-links { display: none; }
+
+      .hero h1 { font-size: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .stat-number { font-size: 1.6rem; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .cases-grid { grid-template-columns: 1fr; }
+      .case-card.featured {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+
+      .chat-bubble { max-width: 95%; }
+
+      .contact-links { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">孔盈盈</div>
+      <ul class="nav-links">
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#cases">案例</a></li>
+        <li><a href="#qa">问答</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 首屏 Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-tag">营销策划 · 电商运营 · 内容传播</div>
+        <h1><span>用数据驱动增长，用内容构建连接</span></h1>
+        <p class="hero-subtitle">
+          厦门理工学院艺术硕士（排名1/38），拥有电商运营、影视营销、内容策划及创业实战经验。擅长将策略思维落地为可量化的增长结果。
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number"><span class="count-up" data-target="3.8" data-suffix="%" data-decimal="1">0</span></div>
+            <div class="stat-label">直播间转化率（从 1.2% 提升）</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="count-up" data-target="2000" data-suffix="万+">0</span></div>
+            <div class="stat-label">品牌曝光量</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="count-up" data-target="2.5" data-suffix="+" data-decimal="1">0</span></div>
+            <div class="stat-label">稳定 ROI</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number"><span class="count-up" data-target="26" data-suffix="%">0</span></div>
+            <div class="stat-label">GMV 月环比增长</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">一个既懂数据又懂内容的营销人</h2>
+      <div class="about-grid">
+        <div class="about-text fade-in">
+          <p>
+            我是<strong>孔盈盈</strong>，2000年出生，厦门理工学院<strong>艺术硕士</strong>（电影领域），本科就读于厦门大学嘉庚学院<strong>文化产业管理</strong>专业。本硕均以<strong>专业第一</strong>毕业。
+          </p>
+          <p>
+            我的职业轨迹从<strong>内容策划</strong>起步，深入<strong>影视营销</strong>和<strong>电商运营</strong>两个核心战场，还有过<strong>品牌从零到一的创业经历</strong>。这种跨界让我能够同时具备战略思维和执行手感——既会写方案，也懂跑数据。
+          </p>
+          <p>
+            我相信好的营销不只是创意和数据的堆砌，而是<strong>对人心的洞察和对品味的坚持</strong>。这也是我被无印良品吸引的原因。
+          </p>
+        </div>
+        <div class="about-highlights fade-in">
+          <div class="highlight-item">
+            <div class="highlight-icon">📊</div>
+            <div class="highlight-content">
+              <h4>数据驱动增长</h4>
+              <p>搭建数据看板，A/B测试优化，ROI 稳定 2.5+</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🎬</div>
+            <div class="highlight-content">
+              <h4>内容策略思维</h4>
+              <p>影视营销 2000万+ 曝光，高赞率 44%</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🚀</div>
+            <div class="highlight-content">
+              <h4>创业实操经验</h4>
+              <p>品牌 0-1 搭建，私域转化率 30%</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">🏆</div>
+            <div class="highlight-content">
+              <h4>学术与竞赛双优</h4>
+              <p>本硕双第一，全国高校精英挑战赛一等奖</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例展示 -->
+  <section id="cases">
+    <div class="container">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">实战案例</h2>
+      <div class="cases-grid">
+
+        <!-- Cleer 电商运营 - Featured -->
+        <div class="case-card featured fade-in" onclick="openCaseDetail('cleer')">
+          <div>
+            <span class="case-tag ecommerce">电商运营</span>
+            <h3>Cleer 高客单价开放式 AI 耳机</h3>
+            <p class="case-role">电商运营（全职） · 2025.07 — 2025.12</p>
+            <p class="case-desc">
+              围绕销售目标，制定视频号"短视频种草+直播转化"组合策略，统筹主题直播全流程。搭建数据看板追踪核心指标，通过 A/B 测试优化人群定向与素材创意。
+            </p>
+          </div>
+          <div>
+            <div class="case-metrics">
+              <div class="case-metric">
+                <div class="metric-val">1.2%→3.8%</div>
+                <div class="metric-label">转化率提升</div>
+              </div>
+              <div class="case-metric">
+                <div class="metric-val">+26%</div>
+                <div class="metric-label">GMV 月环比</div>
+              </div>
+              <div class="case-metric">
+                <div class="metric-val">2.5+</div>
+                <div class="metric-label">ROI</div>
+              </div>
+              <div class="case-metric">
+                <div class="metric-val">14%</div>
+                <div class="metric-label">月均粉丝增长</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 阿里影业 -->
+        <div class="case-card fade-in" onclick="openCaseDetail('alibaba')">
+          <span class="case-tag marketing">影视营销</span>
+          <h3>阿里影业 · 先机工作室</h3>
+          <p class="case-role">口碑营销（实习） · 2024.04 — 2024.10</p>
+          <p class="case-desc">参与《神偷奶爸4》等 5 个电影项目的前期口碑营销策略制定与达人内容投放，累计处理侵权内容 1000+。</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="metric-val">44%</div>
+              <div class="metric-label">高赞率</div>
+            </div>
+            <div class="case-metric">
+              <div class="metric-val">83%</div>
+              <div class="metric-label">正面舆情引导率</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 双栖影视 -->
+        <div class="case-card fade-in" onclick="openCaseDetail('shuangqi')">
+          <span class="case-tag content">内容策划</span>
+          <h3>双栖（厦门）影视文化传播</h3>
+          <p class="case-role">内容策划（实习） · 2023.07 — 2024.01</p>
+          <p class="case-desc">策划并落地观影团活动 20 余场，独立负责新媒体矩阵运营，品牌曝光量 2000万+。</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="metric-val">2000万+</div>
+              <div class="metric-label">品牌曝光</div>
+            </div>
+            <div class="case-metric">
+              <div class="metric-val">115家</div>
+              <div class="metric-label">媒体转载</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 101 Cafe 创业 -->
+        <div class="case-card fade-in" onclick="openCaseDetail('cafe')">
+          <span class="case-tag startup">个人创业</span>
+          <h3>101 Cafe & Bread</h3>
+          <p class="case-role">品牌主理人 · 2020.09 — 2022.01</p>
+          <p class="case-desc">主导品牌从 0 到 1 创立，优化产品结构与定价策略，构建私域社群实现高转化。</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="metric-val">700+</div>
+              <div class="metric-label">私域用户</div>
+            </div>
+            <div class="case-metric">
+              <div class="metric-val">30%</div>
+              <div class="metric-label">订单转化率</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 竞赛获奖 -->
+        <div class="case-card fade-in" onclick="openCaseDetail('awards')">
+          <span class="case-tag award">竞赛获奖</span>
+          <h3>学术竞赛成果</h3>
+          <p class="case-role">本硕双第一 · 多项国家级、省级竞赛获奖</p>
+          <p class="case-desc">将学术研究与实战结合，在全国性营销策划竞赛中屡获佳绩。</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="metric-val">一等奖</div>
+              <div class="metric-label">全国高校精英挑战赛</div>
+            </div>
+            <div class="case-metric">
+              <div class="metric-val">优秀类</div>
+              <div class="metric-label">大广赛营销策划</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 问答对话 -->
+  <section class="qa-section" id="qa">
+    <div class="container">
+      <div class="section-label">Q&A</div>
+      <h2 class="section-title">给无印良品的回答</h2>
+      <p class="qa-intro">以下是我对无印良品 HR 提出的问题的完整回答，希望能帮助你更全面地了解我的能力与思路。</p>
+
+      <div class="qa-conversation">
+
+        <!-- Q1 -->
+        <div class="qa-group">
+          <div class="qa-group-title">问题一</div>
+          <div class="chat-bubble chat-hr">近期店铺名字、月销售额、人员架构是怎样的？</div>
+          <div class="chat-bubble chat-me">
+            <strong>店铺名称：</strong>Cleer 好音质、Cleer Audio<br>
+            <strong>月销售额：</strong>稳定在 90万-100万+元，正处于上升期<br>
+            <ul>
+              <li><strong>运营（我）：</strong>负责店铺运营、直播间管理及直播大场和活动策划</li>
+              <li><strong>投手：</strong>负责腾讯广告/视频号加热工具的投放与模型优化</li>
+              <li><strong>编导 + 摄影：</strong>负责短视频引流</li>
+              <li><strong>达人 BD：</strong>负责纯佣/破冰达人分销，以及直播间大场达人进播联络</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="qa-group">
+          <div class="qa-group-title">问题二</div>
+          <div class="chat-bubble chat-hr">是否有独立选过品？具体说一下怎么选品？</div>
+          <div class="chat-bubble chat-me">
+            针对视频号 35-55 岁、注重生活品质的核心客群，我的选品逻辑如下：
+            <ul>
+              <li><strong>数据洞察：</strong>参考视频号同品类音频设备热销榜、用户评价，结合 Cleer 品牌力，筛选中高端、差异化卖点（如开放式、长续航、AI 功能、降噪）产品</li>
+              <li><strong>痛点匹配：</strong>针对 Cleer 的不入耳特性，锁定"运动安全"和"长时间佩戴不痛"这两个痛点</li>
+              <li><strong>价格策略：</strong>选择具有高溢价空间且能支撑投放成本的产品（单价通常在 800-1300 元），确保有足够的毛利覆盖广告支出</li>
+              <li><strong>组合策略：</strong>建立"引流品（低价/高频）+ 主推品（利润/品牌）+ 赠品组合"的货架模型</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="qa-group">
+          <div class="qa-group-title">问题三</div>
+          <div class="chat-bubble chat-hr">推广是自己负责吗？推广费比是多少？什么工具？ROI 多少？</div>
+          <div class="chat-bubble chat-me">
+            <strong>推广负责：</strong>我负责制定整体推广策略与 ROI 目标，由专业投手进行执行调整<br><br>
+            <strong>投放工具：</strong>主要使用腾讯广告（ADQ）和视频号加热平台<br><br>
+            <strong>费比（投放占比）：</strong>推广费用占总 GMV 的 30%-35% 左右<br><br>
+            <strong>ROI 情况：</strong>整体 ROI 稳定在 2.5 以上<br><br>
+            <em>*视频号属于高复购、重私域的平台，我们会通过公域投流拉新，结合私域留存回购，通过综合 ROI 确保盈利。</em>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="qa-group">
+          <div class="qa-group-title">问题四</div>
+          <div class="chat-bubble chat-hr">如果你负责无印良品旗舰店中的四件套类目，你会如何运营？</div>
+          <div class="chat-bubble chat-me">
+            <strong>一、核心定位与人群定位</strong><br>
+            延续"简单、自然、本质"的核心，主打"舒适百搭、高性价比家居刚需"，契合天猫用户对品质与品牌的双重需求。核心人群：25-45 岁精致白领、家庭用户、家装焕新人群，延伸学生党（宿舍款）细分需求。
+            <br><br>
+            <strong>二、产品与店铺运营</strong><br>
+            <ul>
+              <li><strong>产品结构：</strong>引流款（基础纯棉款、经典色系）拉低决策门槛；利润款（天丝、汉麻等）提升客单；主题款（宿舍套装）覆盖细分场景</li>
+              <li><strong>店铺装修：</strong>优化标题关键词，主图突出材质细节 + 铺床场景，详情页强调亲肤认证、洗护说明；关联搭配"四件套 + 枕芯 + 被芯"套装，提升连带率</li>
+            </ul>
+            <strong>三、流量获取</strong><br>
+            <ul>
+              <li><strong>免费流量：</strong>深耕自然搜索（优化核心词 + 长尾词排名），运营淘宝逛逛，参与天猫家装"每日首发"等低成本活动</li>
+              <li><strong>付费流量：</strong>用直通车精准投放关键词，钻展强化品牌曝光；借助天猫家装"百亿补贴""淘宝秒杀"增量场域</li>
+              <li><strong>内容流量：</strong>每周 2 场主题直播（材质对比、铺床教程、限时福利），联动家居垂类 KOC 种草</li>
+            </ul>
+            <strong>四、转化与复购</strong><br>
+            <ul>
+              <li><strong>转化优化：</strong>突出无印良品正品保障、运费险、7 天无理由，详情页展示用户真实评价；设置满减、套装折扣</li>
+              <li><strong>会员运营：</strong>绑定 MUJI 会员体系，积分加倍（银级 2 倍/金级 3 倍）、积分兑换优惠券/周边</li>
+            </ul>
+            <strong>五、大促策略</strong><br>
+            淡季（7-9月）：布局直通车推广 + 内容种草，提前蓄水；旺季（双11/双12/换季）：联动天猫家装大促资源，主打"爆款直降 + 百亿补贴"，冲刺销量爆发。
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系方式 -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">期待与您进一步交流</h2>
+      <p class="contact-subtitle">如果您对我的经历和能力感兴趣，欢迎随时联系我。</p>
+      <div class="contact-links">
+        <a href="tel:15868056783" class="contact-link">
+          <span class="link-icon">📱</span>
+          <span>15868056783</span>
+        </a>
+        <a href="mailto:koyi0028@163.com" class="contact-link">
+          <span class="link-icon">📧</span>
+          <span>koyi0028@163.com</span>
+        </a>
+        <a href="#" class="contact-link">
+          <span class="link-icon">💬</span>
+          <span>微信：Koyi-NoNG</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>© 2026 孔盈盈 · 用心做好每一件事</p>
+  </footer>
+
+  <!-- 案例详情弹窗 -->
+  <div class="case-detail-overlay" id="caseOverlay" onclick="closeCaseDetail(event)">
+    <div class="case-detail-panel" id="casePanel" onclick="event.stopPropagation()">
+      <button class="case-detail-close" onclick="closeCaseDetail()">✕</button>
+      <div id="caseDetailContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 案例详情数据 =====
+    const caseDetails = {
+      cleer: {
+        title: 'Cleer 高客单价开放式 AI 耳机',
+        role: '电商运营（全职） · 2025.07 — 2025.12',
+        sections: [
+          {
+            heading: '营销策划',
+            content: '围绕销售目标，制定视频号"短视频种草+直播转化"组合策略，优化福利款、引流款与利润款商品结构及价格策略。统筹「运动趣享 Cleer 登场」等周末主题直播、展会现场直播全流程，负责脚本策划与节奏把控，联动达人矩阵强化种草转化。'
+          },
+          {
+            heading: '增长运营',
+            content: '协同内容运营团队共同推进拉新工作，通过达人投放、热点嫁接、原创破圈等方式，实现账号月均粉丝增长 14%，新客比例月均提升 0.5 个百分点，并在 9 月开学季及国庆活动期间协助达成新客与成交额双峰值。'
+          },
+          {
+            heading: '效果评估',
+            content: '搭建数据看板每日追踪曝光、转化、退货率等核心指标，通过 A/B 测试优化人群定向与素材创意，针对性优化详情页及直播话术，将退货率稳定在 30% 以下，ROI 维持在 2.5 以上。'
+          }
+        ],
+        metrics: [
+          { val: '1.2%→3.8%', label: '转化率提升' },
+          { val: '+26%', label: 'GMV 月环比增长' },
+          { val: '2.5+', label: '稳定 ROI' },
+          { val: '14%', label: '月均粉丝增长' },
+          { val: '<30%', label: '退货率控制' }
+        ]
+      },
+      alibaba: {
+        title: '阿里影业 · 先机工作室',
+        role: '口碑营销（实习） · 2024.04 — 2024.10',
+        sections: [
+          {
+            heading: '口碑策略制定',
+            content: '参与《神偷奶爸4》等 5 个电影项目的前期口碑营销策略制定，围绕目标受众与核心卖点规划内容传播路径，为影片定调与购票转化奠定基础。'
+          },
+          {
+            heading: '达人内容投放',
+            content: '负责达人筛选与合作执行，通过"IP 符号 + 原生场景"的内容赋能策略，把控内容创意方向，单项目合作 B 站、抖音达人 50 位，实现 44% 的高赞率（47/106 条点赞过万）。'
+          },
+          {
+            heading: '舆情监测维护',
+            content: '监测并分析各营销节点的舆情表现，参与负面评价与盗版传播应对，累计处理侵权内容 1000+，口碑维护动作 20 万+，实现 83% 的正面舆情引导率。'
+          }
+        ],
+        metrics: [
+          { val: '5 个', label: '电影项目' },
+          { val: '50 位', label: '单项目合作达人' },
+          { val: '44%', label: '高赞率' },
+          { val: '83%', label: '正面舆情引导率' }
+        ]
+      },
+      shuangqi: {
+        title: '双栖（厦门）影视文化传播',
+        role: '内容策划（实习） · 2023.07 — 2024.01',
+        sections: [
+          {
+            heading: '活动策划',
+            content: '协助影展及品牌活动的内容营销策划与执行，累计策划并落地观影团活动 20 余场，单场平均参与 70+ 人次。'
+          },
+          {
+            heading: '公关传播',
+            content: '独立负责影展新媒体矩阵内容运营，策划并产出 20+ 篇公众号内容及 4 篇新闻通稿，推动活动持续传播。相关报道被 CCTV-6 中国电影报道等 115 家媒体转载，自媒体阅读量 20 万+，品牌曝光量 2000 万+。'
+          }
+        ],
+        metrics: [
+          { val: '20+ 场', label: '观影团活动' },
+          { val: '115 家', label: '媒体转载' },
+          { val: '2000万+', label: '品牌曝光' },
+          { val: '20万+', label: '自媒体阅读量' }
+        ]
+      },
+      cafe: {
+        title: '101 Cafe & Bread',
+        role: '品牌主理人（个人创业） · 2020.09 — 2022.01',
+        sections: [
+          {
+            heading: '品牌搭建',
+            content: '主导品牌 0-1 创立，优化产品结构与定价策略，打造差异化定位，使非咖啡类产品销售占比提升至 42%，客单价增长 26%。'
+          },
+          {
+            heading: '用户运营',
+            content: '构建私域社群沉淀用户 700+，通过小程序运营实现 30% 订单转化率，达成月均营业额 2 万元。'
+          }
+        ],
+        metrics: [
+          { val: '700+', label: '私域用户' },
+          { val: '30%', label: '订单转化率' },
+          { val: '+26%', label: '客单价增长' },
+          { val: '2万/月', label: '月均营业额' }
+        ]
+      },
+      awards: {
+        title: '学术竞赛成果',
+        role: '本硕双专业第一',
+        sections: [
+          {
+            heading: '国家级获奖',
+            content: '<ul><li>2024 全国高校精英挑战赛 <strong>一等奖</strong></li><li>中国大学生广告艺术节学院奖 营销策划 <strong>优秀类</strong></li></ul>'
+          },
+          {
+            heading: '省级获奖',
+            content: '<ul><li>全国大学生电子商务"创新、创意及创业"挑战赛 <strong>三等奖</strong></li></ul>'
+          },
+          {
+            heading: '学术背景',
+            content: '厦门理工学院艺术硕士（电影领域），<strong>排名 1/38</strong>，专注于电影市场营销（90）、影视作品营销策划（92）、电影策展（89）。<br><br>厦门大学嘉庚学院文化产业管理学士，<strong>排名 1/42</strong>，主修文化产业经济学（92）、文化市场营销（90）、媒介经营管理（90）、危机公关管理（93）。'
+          }
+        ],
+        metrics: [
+          { val: '1/38', label: '硕士排名' },
+          { val: '1/42', label: '本科排名' },
+          { val: 'CET-6', label: '英语水平' }
+        ]
+      }
+    };
+
+    // ===== 打开案例详情 =====
+    function openCaseDetail(id) {
+      const data = caseDetails[id];
+      if (!data) return;
+
+      const metricsHtml = data.metrics.map(m =>
+        `<div class="case-metric">
+          <div class="metric-val">${m.val}</div>
+          <div class="metric-label">${m.label}</div>
+        </div>`
+      ).join('');
+
+      const sectionsHtml = data.sections.map(s =>
+        `<div class="detail-section">
+          <h4>${s.heading}</h4>
+          ${s.content.startsWith('<ul') ? s.content : `<p>${s.content}</p>`}
+        </div>`
+      ).join('');
+
+      document.getElementById('caseDetailContent').innerHTML = `
+        <h3>${data.title}</h3>
+        <p class="detail-role">${data.role}</p>
+        <div class="case-metrics" style="margin-bottom:1.5rem">${metricsHtml}</div>
+        ${sectionsHtml}
+      `;
+
+      document.getElementById('caseOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseDetail(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('caseOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ===== 滚动动画 =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== 数字计数动画 =====
+    function animateCountUp(el) {
+      const target = parseFloat(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      const decimal = parseInt(el.dataset.decimal) || 0;
+      const duration = 1500;
+      const start = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = target * eased;
+        el.textContent = current.toFixed(decimal) + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          animateCountUp(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+    // ===== ESC 关闭弹窗 =====
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCaseDetail();
+    });
+  </script>
+
+</body>
+</html>
